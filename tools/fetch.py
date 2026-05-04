@@ -25,6 +25,7 @@ def fetch_document(subject: str = None, unit: int = None, type: str = None):
         db.increment_download(row["id"])
         uploader = db.get_uploader_by_id(row["uploader_id"])
         doc = dict(row)
+        doc["download_count"] = row["download_count"] + 1
         doc["uploader_name"] = uploader["name"] if uploader else "Unknown"
         documents.append(doc)
 
