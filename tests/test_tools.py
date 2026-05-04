@@ -29,6 +29,7 @@ def setup_temp(monkeypatch):
     yield tmp_storage, db_path
     shutil.rmtree(tmp_storage, ignore_errors=True)
     os.unlink(db_path)
+    db._db = None
 
 
 def _register_uploader(name="Test User", roll_no="2200100", section="CS-A"):

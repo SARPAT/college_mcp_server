@@ -4,9 +4,14 @@ from datetime import datetime, timezone
 from sqlite_utils import Database
 from config import DB_PATH
 
+_db = None
+
 
 def get_db():
-    return Database(DB_PATH)
+    global _db
+    if _db is None:
+        _db = Database(DB_PATH)
+    return _db
 
 
 def init_db():
@@ -32,6 +37,7 @@ def init_db():
         pk="id",
         not_null={"subject", "unit", "type", "uploader_id", "file_name", "storage_type", "storage_ref", "file_size_kb", "status", "download_count", "uploaded_at"},
         defaults={"status": "live", "download_count": 0, "storage_type": "local"},
+        if_not_exists=True,
     )
     db["uploaders"].create(
         {
@@ -44,6 +50,7 @@ def init_db():
         },
         pk="id",
         not_null={"name", "roll_no", "section", "api_key", "added_at"},
+        if_not_exists=True,
     )
 
 

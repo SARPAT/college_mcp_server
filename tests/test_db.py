@@ -12,6 +12,7 @@ def setup_temp_db(monkeypatch):
     db.init_db()
     yield
     os.unlink(tmp_path)
+    db._db = None
 
 
 def test_init_db_creates_both_tables():

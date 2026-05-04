@@ -13,6 +13,7 @@ def setup_temp_db(monkeypatch):
     db.init_db()
     yield
     os.unlink(tmp_path)
+    db._db = None
 
 
 def test_validate_upload_key_returns_uploader_for_valid_key():
