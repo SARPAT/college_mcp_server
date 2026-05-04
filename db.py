@@ -33,7 +33,6 @@ def init_db():
         not_null={"subject", "unit", "type", "uploader_id", "file_name", "storage_type", "storage_ref", "file_size_kb", "status", "download_count", "uploaded_at"},
         defaults={"status": "live", "download_count": 0, "storage_type": "local"},
     )
-    db["documents"].add_foreign_key("uploader_id", "uploaders", "id")
     db["uploaders"].create(
         {
             "id": str,
