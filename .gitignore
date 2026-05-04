@@ -1,6 +1,5 @@
 storage/
 data/
-AGENTS.md
 .env
 __pycache__/
 *.pyc
